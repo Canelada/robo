@@ -1,0 +1,31 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:migrate": "node src/database/migrate.js",
+    "db:import-data": "node src/database/importData.js",
+    "db:setup": "npm run db:import-data",
+    "db:validate-sources": "node src/database/validateSourceSchema.js",
+    "test:force-all": "node src/jobs/run-force-all.js",
+    "sync:full": "node src/jobs/run-force-all.js"
+  },
+  "dependencies": {
+    "axios": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.1.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^8.0.7",
+    "pg": "^8.14.0",
+    "winston": "^3.3.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

@@ -1,0 +1,453 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Cores principais inspiradas no Power BI */
+  --color-primary: #0078d4;
+  --color-primary-dark: #0063b1;
+  --color-secondary: #0d6efd;
+  --color-success: #107c10;
+  --color-warning: #ffb900;
+  --color-danger: #d13438;
+  --color-info: #00b7c3;
+  --color-dark: #252423;
+  --color-light: #f5f5f5;
+  --color-background: #f9f9f9;
+  --color-card: #ffffff;
+  --color-chart-bg: #ffffff;
+  --color-grid-line: #e6e6e6;
+  --color-highlight: #5b9bd5;
+  --color-text: #252423;
+  --color-text-light: #605e5c;
+  --color-border: #e1dfdd;
+  --color-divider: #edebe9;
+  --page-padding: 16px;
+  --grid-gap: 16px;
+}
+
+/* Tema escuro opcional */
+.dark-theme {
+  --color-primary: #2b88d8;
+  --color-background: #121212;
+  --color-card: #2d2d2d;
+  --color-chart-bg: #2d2d2d;
+  --color-grid-line: #3d3d3d;
+  --color-text: #f3f3f3;
+  --color-text-light: #aeaeae;
+  --color-border: #4d4d4d;
+  --color-divider: #3d3d3d;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout de dashboard baseado no Power BI */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--grid-gap);
+  padding: var(--page-padding);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Estilos de cartões similares ao Power BI */
+.dashboard-card {
+  background-color: var(--color-card);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);
+  margin-bottom: 12px;
+}
+
+.dashboard-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* KPI e números em destaque */
+.kpi-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kpi-change {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.kpi-change.positive {
+  color: var(--color-success);
+}
+
+.kpi-change.negative {
+  color: var(--color-danger);
+}
+
+/* Estilos para gráficos */
+.chart-container {
+  position: relative;
+  height: 250px;
+  margin-top: 8px;
+  background-color: var(--color-chart-bg);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+/* Filtros e controles similares ao Power BI */
+.filter-bar {
+  background-color: var(--color-card);
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: var(--grid-gap);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.filter-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+}
+
+.filter-select {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  background-color: white;
+  font-size: 0.85rem;
+  min-width: 120px;
+  color: var(--color-text);
+}
+
+.filter-button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: var(--color-light);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.filter-button:hover {
+  background-color: var(--color-divider);
+}
+
+.filter-button.active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Tabelas de dados similares ao Power BI */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.data-table th {
+  background-color: var(--color-light);
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.data-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-light);
+}
+
+.data-table tr:hover td {
+  background-color: rgba(91, 155, 213, 0.05);
+}
+
+/* Cartões de status/sinalização */
+.status-card {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--color-card);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid transparent;
+}
+
+.status-card.success {
+  border-left-color: var(--color-success);
+}
+
+.status-card.warning {
+  border-left-color: var(--color-warning);
+}
+
+.status-card.danger {
+  border-left-color: var(--color-danger);
+}
+
+.status-card.info {
+  border-left-color: var(--color-info);
+}
+
+.status-icon {
+  margin-right: 12px;
+  font-size: 1.5rem;
+  color: var(--color-text-light);
+}
+
+.status-content {
+  flex: 1;
+}
+
+.status-title {
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--color-text);
+}
+
+.status-description {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* Tags e badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-success {
+  background-color: rgba(16, 124, 16, 0.1);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: rgba(255, 185, 0, 0.1);
+  color: var(--color-warning);
+}
+
+.badge-danger {
+  background-color: rgba(209, 52, 56, 0.1);
+  color: var(--color-danger);
+}
+
+.badge-info {
+  background-color: rgba(0, 183, 195, 0.1);
+  color: var(--color-info);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Paginação similar ao Power BI */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pagination-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-button:hover:not(.pagination-active, .pagination-disabled) {
+  background-color: var(--color-light);
+}
+
+.pagination-active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.pagination-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tooltips estilo Power BI */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-content {
+  visibility: hidden;
+  position: absolute;
+  z-index: 10;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  background-color: var(--color-dark);
+  color: white;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltip-content {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 768px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .filter-control {
+    width: 100%;
+  }
+  
+  .filter-select {
+    flex: 1;
+  }
+  
+  :root {
+    --page-padding: 12px;
+    --grid-gap: 12px;
+  }
+}
+
+/* Melhorias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-theme) {
+    --color-primary: #2b88d8;
+    --color-background: #121212;
+    --color-card: #2d2d2d;
+    --color-chart-bg: #2d2d2d;
+    --color-grid-line: #3d3d3d;
+    --color-text: #f3f3f3;
+    --color-text-light: #aeaeae;
+    --color-border: #4d4d4d;
+    --color-divider: #3d3d3d;
+  }
+}

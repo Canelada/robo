@@ -1,0 +1,79 @@
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+!.env.example
+!client/.env.example
+!server/.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+
+# Builds and coverage
+dist/
+build/
+coverage/
+.nyc_output/
+.eslintcache
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.directory
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local data, backups and secrets
+uploads/
+data/
+*.sqlite
+*.db
+*.pem
+*.key
+*.cert
+*.crt
+config.js
+config.json
+*.config.js
+*/secrets/*
+*/credentials/*
+mongodb-backup/
+postgres-backup/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+.temp/
+*.bak
+*.backup
+*~
